@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-sand: #e8e2d9;
+  --color-porcelain: #f8f5f0;
+  --color-mint: #2dd4bf;
+  --color-mint-soft: #d9f7f0;
+  --color-emerald-clay: #34d399;
+  --color-ink: #1e1e1e;
+  --color-coral-soft: #fde4de;
+  --color-amber-soft: #fdf0cf;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: #e8e2d9;
+  background-image:
+    radial-gradient(900px 500px at 15% -5%, rgba(255, 244, 226, 0.9), transparent 60%),
+    radial-gradient(700px 500px at 100% 100%, rgba(255, 233, 205, 0.7), transparent 60%);
+  background-attachment: fixed;
+  color: #1e1e1e;
+  font-family: "Plus Jakarta Sans", "Inter", "Cairo", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  font-family: "Cairo", "Plus Jakarta Sans", "Segoe UI", Tahoma, system-ui, sans-serif;
+}
+
+/* ---------- Clay surfaces ---------- */
+.clay {
+  background: #ffffff;
+  border: 1px solid rgba(30, 30, 30, 0.06);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.clay-porcelain {
+  background: #f8f5f0;
+  border: 1px solid rgba(30, 30, 30, 0.06);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.clay-mint {
+  background: linear-gradient(145deg, #34d399 0%, #2dd4bf 55%, #14b8a6 100%);
+  color: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 18px 40px -16px rgba(20, 184, 166, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.clay-inset {
+  background: #f3efe8;
+  border: 1px solid rgba(30, 30, 30, 0.05);
+  border-radius: 1rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-dark {
+  background: #1e1e1e;
+  color: #fff;
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5);
+}
+.btn-dark:hover {
+  background: #333;
+}
+.btn-mint {
+  background: #2dd4bf;
+  color: #0b3b34;
+  box-shadow: 0 10px 20px -10px rgba(20, 184, 166, 0.7);
+}
+.btn-mint:hover {
+  background: #26c4b0;
+}
+.btn-light {
+  background: #fff;
+  color: #1e1e1e;
+  border: 1px solid rgba(30, 30, 30, 0.08);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.15);
+}
+.btn-light:hover {
+  background: #faf8f4;
+}
+.btn-ghost {
+  background: transparent;
+  color: #1e1e1e;
+}
+.btn-ghost:hover {
+  background: rgba(30, 30, 30, 0.05);
+}
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+}
+
+/* ---------- Inputs ---------- */
+.input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid rgba(30, 30, 30, 0.1);
+  border-radius: 1rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  color: #1e1e1e;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.input::placeholder {
+  color: #a39b8f;
+}
+.input:focus {
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.18);
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c746a;
+}
+[dir="rtl"] .label {
+  letter-spacing: 0;
+}
+
+/* ---------- Animations ---------- */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop-in 0.22s ease-out both;
+}
+.animate-fade {
+  animation: fade-in 0.2s ease-out both;
+}
+
+@keyframes grow-up {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.bar-grow {
+  transform-origin: bottom;
+  animation: grow-up 0.5s ease-out both;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 30, 30, 0.15);
+  border-radius: 9999px;
+}
